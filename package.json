@@ -1,0 +1,15 @@
+{
+    "name": "chilled-noodles-watcher",
+    "version": "1.0.0",
+    "description": "",
+    "scripts": {
+        "start": "node --env-file=.env ./src/index.js",
+        "test": "node --env-file=.env --inspect ./src/index.js"
+    },
+    "type": "module",
+    "dependencies": {
+        "localstorage-ponyfill": "^1.0.2",
+        "@concrnt/client": "^0.0.24",
+        "@concrnt/worldlib": "^0.1.4"
+    }
+}
