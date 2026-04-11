@@ -8,8 +8,9 @@
     },
     "type": "module",
     "dependencies": {
-        "localstorage-ponyfill": "^1.0.2",
         "@concrnt/client": "^0.0.24",
-        "@concrnt/worldlib": "^0.1.4"
+        "@concrnt/worldlib": "^0.1.4",
+        "localstorage-ponyfill": "^1.0.2",
+        "mixi2-js": "^1.4.0"
     }
 }

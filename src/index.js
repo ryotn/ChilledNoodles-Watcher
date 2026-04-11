@@ -1,9 +1,11 @@
 import Hidakaya from "./Store/Hidakaya.js";
 import ccClient from "./Client/Concrnt.js";
+import Mixi2 from "./Client/Mixi2.js";
 import Discord from "./Client/Discord.js";
 
 const hidakaya = new Hidakaya()
 const cc = await ccClient.create()
+const mixi2 = new Mixi2()
 const discord = new Discord()
 
 async function main() {
@@ -26,9 +28,9 @@ function scheduleCheckAtJstNoon() {
 }
 
 async function check() {
+  console.info('Checking for new information')
   const hidakayaResult = await hidakaya.start()
   if (hidakayaResult) {
-    console.log(hidakayaResult)
     await post(hidakayaResult)
   }
 }
@@ -38,6 +40,7 @@ async function post(result) {
     const text = result.text + '\n' + result.url
     await cc.post(text)
     await discord.post(text)
+    await mixi2.post(text)
   }
 }
 
